@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+html, body {
+  height: 100%;
+}
+
+
+.background {
+  @apply relative w-[430px] h-[520px] transform -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2;
+}
+
+.background .shape {
+  @apply absolute h-[200px] w-[200px] rounded-full;
+}
+
+.background .shape:first-child {
+  @apply bg-gradient-to-b from-[#1845ad] to-[#23a2f6] left-[-80px] top-[-80px];
+}
+
+.background .shape:last-child {
+  @apply bg-gradient-to-r from-[#ff512f] to-[#f09819] right-[-30px] bottom-[-80px];
+}
+
+form {
+  @apply absolute min-w-[400px] bg-white/10 backdrop-blur-md border border-white/10 rounded-lg shadow-[0_0_40px_rgba(8,7,16,0.6)] p-[50px_35px] transform -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2;
+}
+
+form * {
+  @apply text-white tracking-wide focus:outline-none;
+}
+
+form h3 {
+  @apply text-2xl font-medium text-center;
+}
+
+label {
+  @apply block text-base font-medium;
+}
+
+input {
+  @apply block w-full h-[50px] bg-white/10 rounded px-2.5 text-sm font-light placeholder-[#e5e5e5] focus:outline-none;
+}
+
+::placeholder {
+  @apply text-[#e5e5e5];
+}
+
+.social {
+  @apply flex;
+}
+
+.social div {
+  @apply w-[150px] bg-white/25 text-[#eaf0fb] text-center rounded px-2.5 py-2.5 hover:bg-white/40 cursor-pointer;
+}
+
+.social .fb {
+  @apply ml-6;
+}
+
+.social i {
+  @apply mr-1;
+}
+
+.error {
+  @apply text-red-500 text-sm
+}
+
+.spinner-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.spinner {
+  width: 100px;  
+  height: 100px; 
+  border-radius: 50%;
+  background: radial-gradient(farthest-side, #e9eaee 94%, transparent) top/14px 14px no-repeat,
+              conic-gradient(transparent 30%, #e9eaee);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 0);
+  animation: spinner-rotate 1s infinite linear;
+}
+
+@keyframes spinner-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.left-bar,
+.right-bar {
+  width: 250px; /* Adjust as needed */
+  flex-shrink: 0;
+}
+
+.main-content {
+  flex-grow: 1;
+  min-height: 100vh;
+}
